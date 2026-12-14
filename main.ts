@@ -384,8 +384,17 @@ ellipse(572, 652, 15, 20, C.woodHi, 1, 24);
 rrect(528, 724, 104, 66, 12, hex("#f6e8cc"));
 capsule(478, 694, 578, 694, 5, hex("#dfc69a"));
 // flour smudges on the apron (kept off the bib so it stays readable)
-ellipse(548, 748, 40, 18, C.flour, 0.65, 10);
-ellipse(478, 662, 34, 18, C.flour, 0.5, -18);
+// feathered blobs with a warm-grey underlay: hard white ellipses read as
+// eggs on the cream cloth, pure white alone vanishes into it
+softBlob(548, 748, 52, 24, hex("#d8c096"), 0.85, 10);
+softBlob(548, 745, 42, 18, C.flour, 0.9, 10);
+softBlob(478, 662, 44, 23, hex("#d8c096"), 0.8, -18);
+softBlob(478, 659, 34, 17, C.flour, 0.85, -18);
+softBlob(560, 715, 30, 15, hex("#d8c096"), 0.75, 24);
+softBlob(560, 712, 22, 11, C.flour, 0.8, 24);
+for (const [sx, sy, sr] of [[500, 640, 5], [536, 672, 4], [462, 700, 4.5],
+  [574, 742, 5], [516, 752, 4], [452, 640, 4]] as const)
+  circle(sx, sy, sr, hex("#e6d3ab"), 0.9);
 {
   // flour handprint, warm-grey so it shows against the cream apron
   const print = hex("#e3d3ae");
@@ -442,9 +451,16 @@ circle(628, 380, 16, C.flour, 0.75);
 rrect(512, 486, 276, 208, 92, gradY(C.screenHi, C.screen, 390, 590));
 rrect(512, 486, 276, 208, 92, (_x, y) => (y < 430 ? hex("#ffffff") : C.screen), 0.10); // glass sheen band
 ellipse(432, 438, 74, 30, hex("#ffffff"), 0.13, -24);           // screen reflection
-// flour smudge wiped across the screen corner
-ellipse(618, 548, 52, 26, C.flour, 0.5, -20);
-ellipse(392, 556, 34, 18, C.flour, 0.4, 16);
+// flour dusted over the face itself — he lost the fight, it must show
+// (kept to the screen edges so the eye and smile stay clean)
+softBlob(618, 548, 62, 32, C.flour, 0.95, -20);
+softBlob(392, 556, 44, 24, C.flour, 0.85, 16);
+softBlob(404, 424, 52, 26, C.flour, 0.8, -18);   // dusted forehead corner
+softBlob(624, 432, 40, 22, C.flour, 0.7, 20);
+softBlob(512, 578, 64, 18, C.flour, 0.65, 0);    // chin dusting under the smile
+for (const [sx, sy, sr] of [[420, 470, 5], [606, 486, 6], [592, 520, 4.5],
+  [436, 512, 4], [452, 404, 5], [580, 410, 4.5], [398, 528, 5]] as const)
+  circle(sx, sy, sr, C.flour, 0.8);
 
 // THE eye: one big glowing amber eye, squinting up at the loaf with pride
 softBlob(512, 472, 120, 86, C.amber, 0.55);
@@ -459,8 +475,9 @@ paint(436, 416, 588, 500, (x, y) => {
 // lower lid line, happy and tight
 arc(512, 458, 62, 7, 28, 152, C.amberCore, 0.9);
 // pupil glancing up-right toward the loaf + sparkle
-circle(536, 482, 15, hex("#4a2a0c"));
-circle(542, 475, 6, hex("#fffef6"));
+// (big enough that the squint still reads as an eye at thumbnail size)
+circle(538, 483, 19, hex("#4a2a0c"));
+circle(545, 475, 7.5, hex("#fffef6"));
 // proud raised brow arc above the eye
 arc(512, 494, 88, 9, 222, 306, C.amber, 0.85);
 // proud little smile, glowing
@@ -519,13 +536,14 @@ paint(loafCX - 340, loafCY - 210, loafCX + 200, loafCY + 60, (x, y) => {
 }, hex("#ffd9a0"), 0.75);
 // scoring slashes: pale opened cuts with a shadowed lip, marching down the crown
 for (const [sx, sy, sl] of [[402, 166, 52], [490, 138, 60], [576, 146, 50]] as const) {
-  ellipse(sx + 3, sy + 5, sl, 10, hex("#7c3f16"), 0.65, 20);
-  ellipse(sx, sy, sl, 9, gradY(hex("#ffe9c4"), hex("#e8b96e"), sy - 9, sy + 9), 0.97, 20);
-  capsule(sx - sl * 0.55, sy - sl * 0.2, sx + sl * 0.55, sy + sl * 0.2, 2.6, hex("#c98a3e"), 0.8);
+  ellipse(sx + 3, sy + 6, sl, 9, hex("#6e3510"), 0.8, 20);
+  ellipse(sx, sy, sl, 7, gradY(hex("#ffe9c4"), hex("#e0aa58"), sy - 7, sy + 7), 0.97, 20);
+  capsule(sx - sl * 0.6, sy - sl * 0.22, sx + sl * 0.6, sy + sl * 0.22, 3.4, hex("#a8641e"), 0.9);
 }
 // a crack splitting the sagging cheek — it really might not survive
-capsule(676, 238, 724, 282, 5, hex("#7c3f16"), 0.65);
-capsule(700, 262, 742, 272, 4, hex("#7c3f16"), 0.5);
+// (short and thin: long dark strokes read as twigs stuck in the crust)
+capsule(688, 246, 720, 276, 3.2, hex("#7c3f16"), 0.55);
+capsule(706, 264, 732, 270, 2.6, hex("#7c3f16"), 0.45);
 // flour dusting settled on the crust
 ellipse(448, 118, 78, 18, C.flour, 0.3, 9);
 ellipse(596, 150, 58, 14, C.flour, 0.24, 14);
@@ -613,11 +631,18 @@ for (let y = 0; y < W; y++) {
     }
     const o = (y * W + x) * 3, n = S * S;
     const grain = (hash2(x, y) - 0.5) * 3;
+    // gentle contrast + saturation lift so the robot and loaf still pop
+    // at thumbnail size instead of washing into the warm wall
+    const avg = (r + g + b) / (3 * n);
+    const grade = (v: number): number => {
+      const sat = avg + (v / n - avg) * 1.1;
+      return (sat - 128) * 1.07 + 128;
+    };
     // gentle posterize: invisible at this step, but PNG deflate loves it
-    const post = (v: number): number => Math.round((v + grain) / 3) * 3;
-    out[o] = post(r / n);
-    out[o + 1] = post(g / n);
-    out[o + 2] = post(b / n);
+    const post = (v: number): number => Math.round((grade(v) + grain) / 3) * 3;
+    out[o] = post(r);
+    out[o + 1] = post(g);
+    out[o + 2] = post(b);
   }
 }
 
